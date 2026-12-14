@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplicativo de Controle Financeiro Pessoal - Grupo K</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">EEL873 / Grupo K</div>
+      <nav class="nav">
+        <a href="index.html" class="active">Início</a>
+        <a href="proposta.html">Proposta</a>
+        <a href="prototipo/index.html">Protótipo</a>
+        <a href="https://github.com/Samzax/EEL873-Engenharia-de-Software" target="_blank">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="doc-header">
+      <div class="doc-kicker">UFRJ / Engenharia de Software (EEL873 - 2026/2)</div>
+      <h1>Aplicativo de Controle Financeiro Pessoal</h1>
+      <p class="doc-subtitle">Projeto da disciplina ministrada pelo prof. Geraldo Xexéo</p>
+      <p class="doc-authors">Grupo K: Nicolas Juliano Tavares Campos, Matheus da Silva Conceição, Daniel Emílio Kubrusly Provenzano e Samuel Vitor Pedro e Araujo.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="prototipo/index.html">Abrir protótipo</a>
+        <a class="btn btn-secondary" href="proposta.html">Ler proposta completa</a>
+        <a class="btn btn-secondary" href="https://github.com/Samzax/EEL873-Engenharia-de-Software/blob/main/proposta-de-desenvolvimento.pdf" target="_blank">Baixar PDF</a>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-lbl">Integração</div>
+        <div class="m-val">Pluggy API</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Prazo base</div>
+        <div class="m-val">20 dias úteis</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Esforço</div>
+        <div class="m-val">223 horas</div>
+      </div>
+      <div class="metric dark">
+        <div class="m-lbl">Orçamento (BAC)</div>
+        <div class="m-val">R$ 14.280,00</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <h2>Proposta inicial</h2>
+      <div class="informal-text">
+        <p>Um aplicativo de controle financeiro pessoal, onde o usuário consegue registrar seus gastos (entradas e saídas) em um só lugar, pra saber quanto deve, quanto gastou, quanto tem. Com acesso a diversos bancos.</p>
+        <p>O usuário se cadastra e conecta suas contas bancárias, o que já traz automaticamente cartões de crédito, boletos abertos, títulos de investimento e outros disponíveis com a devida autorização através do aplicativo do banco. Com isso, o aplicativo já inclui automaticamente valores de fatura e lançamentos futuros, além da possibilidade de inserção manual das transações.</p>
+        <p>Por fim, o sistema é capaz de montar um resumo mensal com dados persistentes, permitindo a criação de um balanço financeiro em um só lugar, sem necessidade de qualquer aplicação adicional.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Conteúdo da entrega</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:6%;">#</th>
+            <th style="width:30%;">Etapa</th>
+            <th>O que contém</th>
+            <th style="width:16%;">Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Descrição informal e 5W2H</td><td>Texto inicial do grupo e detalhamento 5W2H.</td><td><a href="proposta.html#sec-1">Ver seção</a></td></tr>
+          <tr><td>2</td><td>Partes interessadas</td><td>Classificação de Poder, Influência, PLU, Interesse e Engajamento.</td><td><a href="proposta.html#sec-2">Ver seção</a></td></tr>
+          <tr><td>3</td><td>Desejos e MoSCoW</td><td>Desejos levantados por parte interessada com priorização MoSCoW.</td><td><a href="proposta.html#sec-3">Ver seção</a></td></tr>
+          <tr><td>4</td><td>Pirâmides de valor</td><td>Análise B2C (usuário final) e B2B (Pluggy e bancos).</td><td><a href="proposta.html#sec-4">Ver seção</a></td></tr>
+          <tr><td>5</td><td>Histórias do usuário</td><td>Backlog de 15 histórias no formato WHO, WHAT e WHY.</td><td><a href="proposta.html#sec-5">Ver seção</a></td></tr>
+          <tr><td>6</td><td>Casos de uso</td><td>Diagrama UML e 4 narrativas completas, uma por integrante.</td><td><a href="proposta.html#sec-6">Ver seção</a></td></tr>
+          <tr><td>7</td><td>Gestão de projeto</td><td>Escopo, EAP, rede CPM, cronograma baseline, recursos e BAC.</td><td><a href="proposta.html#sec-7">Ver seção</a></td></tr>
+          <tr><td>8</td><td>Protótipo navegável</td><td>Versão demonstrável no navegador com dois bancos de teste e balanço mensal.</td><td><a href="prototipo/index.html">Abrir protótipo</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section">
+      <h2>Equipe</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Integrante</th>
+            <th>Frente principal no plano</th>
+            <th>Caso de uso descrito</th>
+            <th class="num">Horas</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Nicolas Juliano Tavares Campos</td><td>Contrato da API Pluggy, conexão e sincronização</td><td>UC02 - Conectar Conta Bancária</td><td class="num">67 h</td></tr>
+          <tr><td>Daniel Emílio Kubrusly Provenzano</td><td>Modelo de dados, ambiente, autenticação e registro manual</td><td>UC04 - Registrar Lançamento Manual</td><td class="num">60 h</td></tr>
+          <tr><td>Matheus da Silva Conceição</td><td>Fluxos, telas, extrato consolidado e resumo mensal</td><td>UC07 - Gerar Resumo e Balanço Mensal</td><td class="num">58 h</td></tr>
+          <tr><td>Samuel Vitor Pedro e Araujo</td><td>Escopo, testes, conferência de totais e homologação</td><td>UC03 - Sincronizar Dados Bancários</td><td class="num">38 h</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="web-footer">
+    EEL873 - Engenharia de Software (UFRJ, 2026/2) - Grupo K
+  </footer>
+</body>
+</html>

@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Protótipo - Controle Financeiro Pessoal (Grupo K)</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --blue: #1d4ed8;
+      --green: #15803d;
+      --red: #b91c1c;
+      --amber: #b45309;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg); color: var(--text); }
+    .topbar {
+      background: var(--navy); color: #fff; padding: 11px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .topbar a { color: #dbeafe; text-decoration: none; font-size: 0.88rem; }
+    .topbar a:hover { text-decoration: underline; }
+    .brand { font-weight: 700; font-size: 0.96rem; }
+    .container { max-width: 1040px; margin: 20px auto 50px; padding: 0 18px; }
+
+    .login-wrap {
+      max-width: 400px; margin: 56px auto; background: var(--card);
+      border: 1px solid var(--border); border-radius: 8px; padding: 24px;
+    }
+    .login-wrap h1 { margin: 0 0 6px; font-size: 1.3rem; color: var(--navy); }
+    .login-wrap p { margin: 0 0 16px; font-size: 0.88rem; color: var(--muted); }
+
+    label { display: block; font-size: 0.84rem; font-weight: 600; color: #374151; margin: 10px 0 4px; }
+    input, select {
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 5px;
+      font-size: 0.9rem; background: #fff; color: var(--text);
+    }
+    .btn {
+      display: inline-block; padding: 8px 13px; border-radius: 5px; font-weight: 600; font-size: 0.86rem;
+      border: 1px solid transparent; cursor: pointer;
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-outline { background: #fff; color: var(--navy); border-color: var(--border); }
+    .btn-danger { background: #fff; color: var(--red); border-color: #fca5a5; }
+    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .tab-btn {
+      padding: 8px 14px; border-radius: 5px; border: 1px solid var(--border);
+      background: #fff; color: #374151; font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px; background: #fff; padding: 11px 14px;
+      border-radius: 6px; border: 1px solid var(--border);
+    }
+    .kpi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px; margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 13px 14px;
+    }
+    .kpi .lbl { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 1.32rem; font-weight: 700; margin-top: 3px; color: var(--navy); }
+    .kpi .sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .val.pos { color: var(--green); }
+    .val.neg { color: var(--red); }
+    .val.warn { color: var(--amber); }
+
+    .panel {
+      background: var(--card); border: 1px solid var(--border); border-radius: 6px;
+      padding: 18px; margin-bottom: 16px;
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.06rem; color: var(--navy); }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .bank-card {
+      border: 1px solid var(--border); border-radius: 6px; padding: 14px; background: #f9fafb;
+      display: flex; flex-direction: column; gap: 7px;
+    }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: #f9fafb; color: var(--navy); font-weight: 600; font-size: 0.8rem; }
+    .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    .tag {
+      display: inline-block; padding: 2px 7px; border-radius: 4px;
+      font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+    }
+    .t-in { background: #dcfce7; color: #166534; }
+    .t-out { background: #fee2e2; color: #991b1b; }
+    .t-sim { background: #fef3c7; color: #92400e; }
+    .t-api { background: #dbeafe; color: #1e40af; }
+    .t-man { background: #e5e7eb; color: #374151; }
+
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--navy); color: #fff;
+      padding: 10px 14px; border-radius: 6px; font-size: 0.86rem; max-width: 390px;
+      display: none; z-index: 99;
+    }
+    .hidden { display: none !important; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; align-items: end; }
+    .bar-track { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: var(--navy); }
+    .hint { font-size: 0.84rem; color: var(--muted); margin: 0 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">Controle Financeiro Pessoal (Grupo K - Protótipo)</div>
+    <div style="display:flex; gap:14px; align-items:center;">
+      <a href="../index.html">Página do Projeto</a>
+      <a href="../proposta.html">Proposta</a>
+      <button id="btn-logout" class="btn btn-outline btn-sm hidden" onclick="logout()">Sair</button>
+    </div>
+  </div>
+
+  <div id="view-login" class="login-wrap">
+    <h1>Entrar</h1>
+    <p>Protótipo com dados de teste salvos localmente no navegador.</p>
+    <form onsubmit="handleLogin(event)">
+      <label for="login-name">Nome</label>
+      <input id="login-name" type="text" value="Carlos" required>
+      <label for="login-email">E-mail</label>
+      <input id="login-email" type="email" value="carlos@exemplo.com" required>
+      <label for="login-pass">Senha</label>
+      <input id="login-pass" type="password" value="demo1234" required>
+      <button type="submit" class="btn btn-navy" style="width:100%; margin-top:14px;">Entrar</button>
+    </form>
+  </div>
+
+  <div id="view-app" class="container hidden">
+    <div class="toolbar">
+      <div>
+        <strong id="user-greeting">Carlos</strong>
+        <span style="color:var(--muted); font-size:0.84rem; margin-left:8px;" id="sync-status"></span>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <label for="month-select" style="margin:0; font-size:0.84rem;">Mês:</label>
+        <select id="month-select" style="width:auto;" onchange="renderAll()">
+          <option value="2026-12">Dezembro / 2026</option>
+          <option value="2026-11">Novembro / 2026</option>
+        </select>
+        <button class="btn btn-blue btn-sm" onclick="syncAllBanks()">Sincronizar bancos</button>
+        <button class="btn btn-outline btn-sm" onclick="resetDemo()">Restaurar dados</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="resumo" onclick="switchTab('resumo')">Resumo Mensal</button>
+      <button class="tab-btn" data-tab="extrato" onclick="switchTab('extrato')">Extrato</button>
+      <button class="tab-btn" data-tab="futuros" onclick="switchTab('futuros')">Compromissos Futuros</button>
+      <button class="tab-btn" data-tab="conexoes" onclick="switchTab('conexoes')">Conexões Bancárias</button>
+    </div>
+
+    <div id="tab-resumo">
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="lbl">Entradas efetivadas</div>
+          <div class="val pos" id="kpi-in">R$ 0,00</div>
+          <div class="sub">Bancos + manual</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Saídas efetivadas</div>
+          <div class="val neg" id="kpi-out">R$ 0,00</div>
+          <div class="sub">Já realizadas no mês</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Saldo do mês</div>
+          <div class="val" id="kpi-bal">R$ 0,00</div>
+          <div class="sub">Entradas - saídas</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Compromissos futuros</div>
+          <div class="val warn" id="kpi-fut">R$ 0,00</div>
+          <div class="sub">Faturas e boletos (separados)</div>
+        </div>
+        <div class="kpi">
+          <div class="lbl">Investimentos</div>
+          <div class="val" id="kpi-inv">R$ 0,00</div>
+          <div class="sub">Títulos importados</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2>Totais por origem</h2>
+          <div id="origin-breakdown"></div>
+        </div>
+        <div class="panel">
+          <h2>Investimentos</h2>
+          <table>
+            <thead><tr><th>Título</th><th>Banco</th><th class="num">Valor</th></tr></thead>
+            <tbody id="inv-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-extrato" class="hidden">
+      <div class="panel">
+        <h2>Novo lançamento manual</h2>
+        <form onsubmit="addManualTx(event)" class="form-grid">
+          <div>
+            <label>Tipo</label>
+            <select id="m-type">
+              <option value="out">Saída</option>
+              <option value="in">Entrada</option>
+            </select>
+          </div>
+          <div>
+            <label>Status</label>
+            <select id="m-status">
+              <option value="efetivado">Efetivado</option>
+              <option value="futuro">Compromisso futuro</option>
+            </select>
+          </div>
+          <div>
+            <label>Descrição</label>
+            <input id="m-desc" type="text" placeholder="Ex.: Padaria" required>
+          </div>
+          <div>
+            <label>Valor (R$)</label>
+            <input id="m-val" type="number" step="0.01" min="0.01" placeholder="0,00" required>
+          </div>
+          <div>
+            <label>Data</label>
+            <input id="m-date" type="date" value="2026-12-14" required>
+          </div>
+          <div>
+            <button type="submit" class="btn btn-navy" style="width:100%;">Salvar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="row-between" style="margin-bottom:10px;">
+          <h2 style="margin:0;">Extrato consolidado</h2>
+          <div style="display:flex; gap:8px;">
+            <select id="filter-origin" style="width:auto;" onchange="renderAll()">
+              <option value="all">Todas as origens</option>
+              <option value="Banco Horizonte">Banco Horizonte</option>
+              <option value="Banco Atlântico">Banco Atlântico</option>
+              <option value="Manual">Manual</option>
+            </select>
+            <select id="filter-type" style="width:auto;" onchange="renderAll()">
+              <option value="all">Todos os tipos</option>
+              <option value="in">Entradas</option>
+              <option value="out">Saídas</option>
+            </select>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Data</th><th>Descrição</th><th>Origem</th><th>Fonte</th><th class="num">Valor</th><th class="num">Ação</th></tr>
+          </thead>
+          <tbody id="tx-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-futuros" class="hidden">
+      <div class="panel">
+        <h2>Faturas abertas, boletos e lançamentos futuros</h2>
+        <p class="hint">Itens abaixo ficam separados das movimentações efetivadas e não alteram o saldo atual do mês.</p>
+        <table>
+          <thead>
+            <tr><th>Vencimento</th><th>Descrição</th><th>Tipo</th><th>Origem</th><th>Fonte</th><th class="num">Valor</th><th class="num">Ação</th></tr>
+          </thead>
+          <tbody id="fut-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="tab-conexoes" class="hidden">
+      <div class="panel">
+        <h2>Bancos conectados (Pluggy Sandbox)</h2>
+        <p class="hint">Acesso somente leitura por consentimento Open Finance. Itens indisponíveis na API de teste aparecem marcados como Simulado (teste).</p>
+        <div class="grid-2" id="banks-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "eel873_grupok_state_v1";
+
+    const BANK_CATALOG = {
+      horizonte: {
+        id: "horizonte",
+        name: "Banco Horizonte",
+        connector: "Pluggy Sandbox #101",
+        txs: [
+          { externalId: "hz_202612_01", date: "2026-12-01", month: "2026-12", desc: "Salário Mensal", type: "in", status: "efetivado", amount: 5200.00, origin: "Banco Horizonte", source: "API Pluggy" },
+          { externalId: "hz_202612_02", date: "2026-12-04", month: "2026-12", desc: "Aluguel Apartamento", type: "out", status: "efetivado", amount: 1850.00, origin: "Banco Horizonte", source: "API Pluggy" },
+          { externalId: "hz_202612_03", date: "2026-12-08", month: "2026-12", desc: "Supermercado Zona Sul", type: "out", status: "efetivado", amount: 486.40, origin: "Banco Horizonte", source: "API Pluggy" },
+          { externalId: "hz_202612_04", date: "2026-12-20", month: "2026-12", desc: "Fatura Cartão Horizonte (aberta)", kind: "Fatura", type: "out", status: "futuro", amount: 1120.50, origin: "Banco Horizonte", source: "API Pluggy" },
+          { externalId: "hz_202612_05", date: "2026-12-22", month: "2026-12", desc: "Boleto Energia Elétrica", kind: "Boleto", type: "out", status: "futuro", amount: 214.90, origin: "Banco Horizonte", source: "Simulado (teste)" },
+          { externalId: "hz_202611_01", date: "2026-11-01", month: "2026-11", desc: "Salário Mensal", type: "in", status: "efetivado", amount: 5200.00, origin: "Banco Horizonte", source: "API Pluggy" },
+          { externalId: "hz_202611_02", date: "2026-11-05", month: "2026-11", desc: "Aluguel Apartamento", type: "out", status: "efetivado", amount: 1850.00, origin: "Banco Horizonte", source: "API Pluggy" }
+        ],
+        investments: [
+          { externalId: "inv_hz_1", name: "CDB Liquidez Diária 102% CDI", bank: "Banco Horizonte", value: 8450.00, source: "API Pluggy" }
+        ]
+      },
+      atlantico: {
+        id: "atlantico",
+        name: "Banco Atlântico",
+        connector: "Pluggy Sandbox #204",
+        txs: [
+          { externalId: "at_202612_01", date: "2026-12-06", month: "2026-12", desc: "Reembolso Transporte", type: "in", status: "efetivado", amount: 340.00, origin: "Banco Atlântico", source: "API Pluggy" },
+          { externalId: "at_202612_02", date: "2026-12-10", month: "2026-12", desc: "Farmácia", type: "out", status: "efetivado", amount: 162.80, origin: "Banco Atlântico", source: "API Pluggy" },
+          { externalId: "at_202612_03", date: "2026-12-18", month: "2026-12", desc: "Fatura Cartão Atlântico (aberta)", kind: "Fatura", type: "out", status: "futuro", amount: 645.00, origin: "Banco Atlântico", source: "API Pluggy" },
+          { externalId: "at_202612_04", date: "2026-12-27", month: "2026-12", desc: "Boleto Internet Fibra", kind: "Boleto", type: "out", status: "futuro", amount: 119.90, origin: "Banco Atlântico", source: "Simulado (teste)" },
+          { externalId: "at_202611_01", date: "2026-11-12", month: "2026-11", desc: "Mercado e Feira", type: "out", status: "efetivado", amount: 520.00, origin: "Banco Atlântico", source: "API Pluggy" }
+        ],
+        investments: [
+          { externalId: "inv_at_1", name: "Tesouro Selic 2029", bank: "Banco Atlântico", value: 4120.00, source: "API Pluggy" }
+        ]
+      }
+    };
+
+    function defaultState() {
+      return {
+        user: null,
+        connectedBanks: { horizonte: true, atlantico: true },
+        lastSync: { horizonte: "14/12/2026 16:00", atlantico: "14/12/2026 16:00" },
+        transactions: [
+          ...BANK_CATALOG.horizonte.txs,
+          ...BANK_CATALOG.atlantico.txs,
+          { externalId: "man_seed_1", date: "2026-12-12", month: "2026-12", desc: "Almoço em dinheiro", type: "out", status: "efetivado", amount: 38.50, origin: "Manual", source: "Manual" }
+        ],
+        investments: [
+          ...BANK_CATALOG.horizonte.investments,
+          ...BANK_CATALOG.atlantico.investments
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : defaultState();
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function fmtBRL(v) {
+      return v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { el.style.display = "none"; }, 3500);
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      state.user = {
+        name: document.getElementById("login-name").value.trim() || "Carlos",
+        email: document.getElementById("login-email").value.trim()
+      };
+      saveState();
+      showApp();
+    }
+
+    function logout() {
+      state.user = null;
+      saveState();
+      document.getElementById("view-app").classList.add("hidden");
+      document.getElementById("btn-logout").classList.add("hidden");
+      document.getElementById("view-login").classList.remove("hidden");
+      toast("Sessão encerrada. Dados mantidos no navegador.");
+    }
+
+    function showApp() {
+      document.getElementById("view-login").classList.add("hidden");
+      document.getElementById("view-app").classList.remove("hidden");
+      document.getElementById("btn-logout").classList.remove("hidden");
+      document.getElementById("user-greeting").textContent = state.user.name;
+      renderAll();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
+      ["resumo", "extrato", "futuros", "conexoes"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+      });
+    }
+
+    function syncBank(bankId) {
+      if (!state.connectedBanks[bankId]) return 0;
+      const bank = BANK_CATALOG[bankId];
+      const existingIds = new Set(state.transactions.map(t => t.externalId));
+      let added = 0;
+      bank.txs.forEach(tx => {
+        if (!existingIds.has(tx.externalId)) {
+          state.transactions.push({ ...tx });
+          added++;
+        }
+      });
+      const existingInv = new Set(state.investments.map(i => i.externalId));
+      bank.investments.forEach(inv => {
+        if (!existingInv.has(inv.externalId)) state.investments.push({ ...inv });
+      });
+      state.lastSync[bankId] = new Date().toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+      return added;
+    }
+
+    function syncAllBanks() {
+      let totalAdded = 0;
+      let activeCount = 0;
+      Object.keys(BANK_CATALOG).forEach(id => {
+        if (state.connectedBanks[id]) {
+          activeCount++;
+          totalAdded += syncBank(id);
+        }
+      });
+      saveState();
+      renderAll();
+      if (activeCount === 0) {
+        toast("Nenhum banco conectado.");
+      } else if (totalAdded === 0) {
+        toast("Tudo atualizado (0 novos lançamentos).");
+      } else {
+        toast(`Sincronização concluída: ${totalAdded} novo(s) registro(s).`);
+      }
+    }
+
+    function toggleBank(bankId) {
+      const bank = BANK_CATALOG[bankId];
+      if (state.connectedBanks[bankId]) {
+        state.connectedBanks[bankId] = false;
+        state.transactions = state.transactions.filter(t => t.origin !== bank.name);
+        state.investments = state.investments.filter(i => i.bank !== bank.name);
+        saveState();
+        renderAll();
+        toast(`${bank.name} desconectado.`);
+      } else {
+        state.connectedBanks[bankId] = true;
+        const added = syncBank(bankId);
+        saveState();
+        renderAll();
+        toast(`${bank.name} conectado (${added} registros importados).`);
+      }
+    }
+
+    function addManualTx(e) {
+      e.preventDefault();
+      const type = document.getElementById("m-type").value;
+      const status = document.getElementById("m-status").value;
+      const desc = document.getElementById("m-desc").value.trim();
+      const val = Math.round(parseFloat(document.getElementById("m-val").value) * 100) / 100;
+      const date = document.getElementById("m-date").value;
+      if (!desc || !val || val <= 0 || !date) return;
+      const month = date.slice(0, 7);
+      state.transactions.push({
+        externalId: "man_" + Date.now(),
+        date,
+        month,
+        desc,
+        kind: status === "futuro" ? "Agendado (Manual)" : undefined,
+        type,
+        status,
+        amount: val,
+        origin: "Manual",
+        source: "Manual"
+      });
+      saveState();
+      document.getElementById("m-desc").value = "";
+      document.getElementById("m-val").value = "";
+      document.getElementById("month-select").value = month;
+      renderAll();
+      toast(`Lançamento "${desc}" salvo.`);
+    }
+
+    function deleteManual(extId) {
+      state.transactions = state.transactions.filter(t => t.externalId !== extId);
+      saveState();
+      renderAll();
+      toast("Lançamento removido.");
+    }
+
+    function resetDemo() {
+      const u = state.user;
+      state = defaultState();
+      state.user = u;
+      saveState();
+      renderAll();
+      toast("Dados de teste restaurados.");
+    }
+
+    function sourceTag(src) {
+      if (src === "Simulado (teste)") return `<span class="tag t-sim">${src}</span>`;
+      if (src === "Manual") return `<span class="tag t-man">${src}</span>`;
+      return `<span class="tag t-api">${src}</span>`;
+    }
+
+    function renderAll() {
+      const month = document.getElementById("month-select").value;
+      const monthTxs = state.transactions.filter(t => t.month === month);
+      const efetivados = monthTxs.filter(t => t.status === "efetivado");
+      const futuros = monthTxs.filter(t => t.status === "futuro");
+
+      const sumIn = efetivados.filter(t => t.type === "in").reduce((a, b) => a + b.amount, 0);
+      const sumOut = efetivados.filter(t => t.type === "out").reduce((a, b) => a + b.amount, 0);
+      const bal = sumIn - sumOut;
+      const sumFut = futuros.reduce((a, b) => a + b.amount, 0);
+      const sumInv = state.investments.reduce((a, b) => a + b.value, 0);
+
+      document.getElementById("kpi-in").textContent = fmtBRL(sumIn);
+      document.getElementById("kpi-out").textContent = fmtBRL(sumOut);
+      const balEl = document.getElementById("kpi-bal");
+      balEl.textContent = fmtBRL(bal);
+      balEl.className = "val " + (bal >= 0 ? "pos" : "neg");
+      document.getElementById("kpi-fut").textContent = fmtBRL(sumFut);
+      document.getElementById("kpi-inv").textContent = fmtBRL(sumInv);
+
+      const connectedCount = Object.values(state.connectedBanks).filter(Boolean).length;
+      document.getElementById("sync-status").textContent = `${connectedCount} banco(s) conectado(s), ${state.transactions.length} registros`;
+
+      const origins = ["Banco Horizonte", "Banco Atlântico", "Manual"];
+      const maxVal = Math.max(sumIn, sumOut, 1);
+      document.getElementById("origin-breakdown").innerHTML = origins.map(o => {
+        const oIn = efetivados.filter(t => t.origin === o && t.type === "in").reduce((a, b) => a + b.amount, 0);
+        const oOut = efetivados.filter(t => t.origin === o && t.type === "out").reduce((a, b) => a + b.amount, 0);
+        return `<div style="margin-bottom:12px;">
+          <div class="row-between" style="font-size:0.86rem;">
+            <strong>${o}</strong>
+            <span>Entradas: <strong style="color:var(--green)">${fmtBRL(oIn)}</strong> | Saídas: <strong style="color:var(--red)">${fmtBRL(oOut)}</strong></span>
+          </div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (oOut / maxVal) * 100)}%;"></div></div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("inv-tbody").innerHTML = state.investments.length
+        ? state.investments.map(i => `<tr><td>${i.name}</td><td>${i.bank}</td><td class="num"><strong>${fmtBRL(i.value)}</strong></td></tr>`).join("")
+        : `<tr><td colspan="3" style="color:var(--muted);">Nenhum título importado.</td></tr>`;
+
+      const fOrigin = document.getElementById("filter-origin").value;
+      const fType = document.getElementById("filter-type").value;
+      const filtered = efetivados
+        .filter(t => (fOrigin === "all" || t.origin === fOrigin) && (fType === "all" || t.type === fType))
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      document.getElementById("tx-tbody").innerHTML = filtered.length
+        ? filtered.map(t => `<tr>
+            <td>${t.date.split("-").reverse().join("/")}</td>
+            <td>${t.desc}</td>
+            <td>${t.origin}</td>
+            <td>${sourceTag(t.source)}</td>
+            <td class="num"><span class="tag ${t.type === 'in' ? 't-in' : 't-out'}">${t.type === 'in' ? '+' : '-'} ${fmtBRL(t.amount)}</span></td>
+            <td class="num">${t.source === "Manual" ? `<button class="btn btn-danger btn-sm" onclick="deleteManual('${t.externalId}')">Excluir</button>` : `<span style="color:var(--muted); font-size:0.78rem;">Banco</span>`}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">Nenhuma movimentação encontrada.</td></tr>`;
+
+      document.getElementById("fut-tbody").innerHTML = futuros.length
+        ? futuros.sort((a, b) => a.date.localeCompare(b.date)).map(t => `<tr>
+            <td>${t.date.split("-").reverse().join("/")}</td>
+            <td>${t.desc}</td>
+            <td>${t.kind || "Futuro"}</td>
+            <td>${t.origin}</td>
+            <td>${sourceTag(t.source)}</td>
+            <td class="num"><strong style="color:var(--amber)">${fmtBRL(t.amount)}</strong></td>
+            <td class="num">${t.source === "Manual" ? `<button class="btn btn-danger btn-sm" onclick="deleteManual('${t.externalId}')">Excluir</button>` : `<span style="color:var(--muted); font-size:0.78rem;">Banco</span>`}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="7" style="color:var(--muted);">Nenhum compromisso futuro neste mês.</td></tr>`;
+
+      document.getElementById("banks-grid").innerHTML = Object.values(BANK_CATALOG).map(b => {
+        const active = !!state.connectedBanks[b.id];
+        return `<div class="bank-card">
+          <div class="row-between">
+            <div>
+              <strong style="color:var(--navy);">${b.name}</strong>
+              <div style="font-size:0.78rem; color:var(--muted);">${b.connector}</div>
+            </div>
+            <span class="tag ${active ? 't-in' : 't-man'}">${active ? 'Conectado' : 'Desconectado'}</span>
+          </div>
+          <div style="font-size:0.82rem; color:var(--muted);">
+            Última sincronização: ${active ? (state.lastSync[b.id] || "-") : "-"}
+          </div>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button class="btn ${active ? 'btn-danger' : 'btn-navy'} btn-sm" onclick="toggleBank('${b.id}')">
+              ${active ? 'Desconectar' : 'Conectar banco'}
+            </button>
+            ${active ? `<button class="btn btn-outline btn-sm" onclick="syncAllBanks()">Sincronizar</button>` : ''}
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    if (state.user) showApp();
+  </script>
+</body>
+</html>

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proposta de Desenvolvimento - Controle Financeiro Pessoal (Grupo K)</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">EEL873 / Grupo K</div>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="proposta.html" class="active">Proposta</a>
+        <a href="prototipo/index.html">Protótipo</a>
+        <a href="javascript:window.print()">Imprimir / PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- PAGINA 1: CAPA / CABECALHO + 1. DESCRICAO INFORMAL E 5W2H -->
+    <div class="doc-header">
+      <div class="doc-kicker">UFRJ / Engenharia de Software (EEL873 - 2026/2) - Prof. Geraldo Xexéo</div>
+      <h1>Proposta de Desenvolvimento</h1>
+      <p class="doc-subtitle">Aplicativo de controle financeiro pessoal</p>
+      <p class="doc-authors">
+        Grupo K: Nicolas Juliano Tavares Campos, Matheus da Silva Conceição,
+        Daniel Emílio Kubrusly Provenzano e Samuel Vitor Pedro e Araujo.
+      </p>
+      <div class="actions no-print">
+        <a class="btn btn-primary" href="prototipo/index.html">Abrir protótipo</a>
+        <a class="btn btn-secondary" href="index.html">Voltar ao início</a>
+      </div>
+    </div>
+
+    <section class="section" id="sec-1">
+      <h2>1. Descrição informal e 5W2H</h2>
+      <div class="informal-text">
+        <p>Um aplicativo de controle financeiro pessoal, onde o usuário consegue registrar seus gastos (entradas e saídas) em um só lugar, pra saber quanto deve, quanto gastou, quanto tem. Com acesso a diversos bancos.</p>
+        <p>O usuário se cadastra e conecta suas contas bancárias, o que já traz automaticamente cartões de crédito, boletos abertos, títulos de investimento e outros disponíveis com a devida autorização através do aplicativo do banco. Com isso, o aplicativo já inclui automaticamente valores de fatura e lançamentos futuros, além da possibilidade de inserção manual das transações.</p>
+        <p>Por fim, o sistema é capaz de montar um resumo mensal com dados persistentes, permitindo a criação de um balanço financeiro em um só lugar, sem necessidade de qualquer aplicação adicional.</p>
+      </div>
+
+      <h3>Quadro 5W2H</h3>
+      <table>
+        <thead>
+          <tr><th style="width:19%;">Dimensão</th><th>Definição</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>What (O quê)</td><td>Aplicativo de controle financeiro pessoal que concentra contas, cartões, faturas, boletos em aberto, investimentos, lançamentos futuros e registros manuais em um resumo mensal persistente.</td></tr>
+          <tr><td>Why (Por quê)</td><td>Quem tem conta e cartão em mais de um banco precisa abrir vários aplicativos ou preencher planilhas na mão para saber quanto tem, quanto gastou e quanto ainda vai pagar no mês.</td></tr>
+          <tr><td>Where (Onde)</td><td>Aplicação web responsiva (computador e celular), conectada a instituições financeiras via Open Finance usando a API da Pluggy como referência.</td></tr>
+          <tr><td>When (Quando)</td><td>Linha de base de 20 dias úteis (30/11/2026 a 28/12/2026), com entrega ao final da disciplina EEL873 em 2026/2.</td></tr>
+          <tr><td>Who (Quem)</td><td>Equipe do Grupo K (Nicolas, Matheus, Daniel e Samuel) desenvolvendo para o usuário final (Carlos), em integração com a Pluggy e os bancos.</td></tr>
+          <tr><td>How (Como)</td><td>Cadastro e login próprios, conexão bancária autorizada no ambiente de teste da Pluggy (com resposta simulada identificada quando um dado não estiver disponível na API), sincronização sem duplicatas, lançamento manual e fechamento mensal.</td></tr>
+          <tr><td>How Much (Quanto)</td><td>Orçamento planejado (BAC) de R$ 14.280,00, somando 223 horas da equipe (R$ 14.160,00) e R$ 120,00 de hospedagem em nuvem de teste.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGINA 2: 2. PARTES INTERESSADAS -->
+    <section class="section page-break" id="sec-2">
+      <h2>2. Partes interessadas</h2>
+      <p>As partes interessadas foram classificadas quanto a Poder, Influência, PLU (Poder, Legitimidade e Urgência), Interesse (BAIXO, MÉDIO ou ALTO) e Engajamento (DESCONHECE, RESISTENTE, NEUTRO, APÓIA ou LIDERA).</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:14%;">Parte</th>
+            <th style="width:11%;">Nome</th>
+            <th style="width:24%;">Necessidades (What)</th>
+            <th style="width:21%;">Motivações (Why)</th>
+            <th class="center" style="width:5%;">Pod.</th>
+            <th class="center" style="width:5%;">Inf.</th>
+            <th class="center" style="width:5%;">Leg.</th>
+            <th class="center" style="width:5%;">Urg.</th>
+            <th class="center" style="width:5%;">Int.</th>
+            <th class="center" style="width:5%;">Eng.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Usuário final</td>
+            <td>Carlos</td>
+            <td>Ver e registrar seus gastos e entradas e saber, em um só lugar, quanto deve, quanto gastou e quanto tem.</td>
+            <td>Organizar a vida financeira, acompanhar faturas e lançamentos futuros e não depender de vários aplicativos.</td>
+            <td class="center">BAIXO</td><td class="center">ALTO</td><td class="center">ALTO</td><td class="center">MÉDIO</td><td class="center">ALTO</td>
+            <td class="center">APÓIA</td>
+          </tr>
+          <tr>
+            <td>Desenvolvedor</td>
+            <td>Nicolas, Matheus, Daniel, Samuel</td>
+            <td>Construir e manter o aplicativo e a integração com a Pluggy (e, por meio dela, com os bancos).</td>
+            <td>Concluir o projeto da disciplina e fazer o produto funcionar.</td>
+            <td class="center">ALTO</td><td class="center">ALTO</td><td class="center">ALTO</td><td class="center">ALTO</td><td class="center">ALTO</td>
+            <td class="center">LIDERA</td>
+          </tr>
+          <tr>
+            <td>Provedor da API (Open Finance)</td>
+            <td>Pluggy</td>
+            <td>Fornecer a API que conecta o aplicativo aos bancos e padroniza os dados recebidos.</td>
+            <td>Ser remunerada pelo uso da API e ter mais aplicativos no seu ecossistema.</td>
+            <td class="center">MÉDIO</td><td class="center">MÉDIO</td><td class="center">ALTO</td><td class="center">BAIXO</td><td class="center">MÉDIO</td>
+            <td class="center">NEUTRO</td>
+          </tr>
+          <tr>
+            <td>Instituições financeiras (bancos)</td>
+            <td>-</td>
+            <td>Dar acesso aos dados das contas dos usuários por meio do Open Finance.</td>
+            <td>Cumprir a regulação e proteger os dados dos seus clientes.</td>
+            <td class="center">ALTO</td><td class="center">MÉDIO</td><td class="center">ALTO</td><td class="center">BAIXO</td><td class="center">MÉDIO</td>
+            <td class="center">NEUTRO</td>
+          </tr>
+          <tr>
+            <td>Suporte / atendimento</td>
+            <td>-</td>
+            <td>Atender os usuários nas dúvidas e nos problemas de uso e de conexão.</td>
+            <td>Manter uma boa experiência do usuário e reduzir cancelamentos.</td>
+            <td class="center">BAIXO</td><td class="center">MÉDIO</td><td class="center">ALTO</td><td class="center">BAIXO</td><td class="center">MÉDIO</td>
+            <td class="center">APÓIA</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Estratégia por quadrante (Poder x Interesse)</h3>
+      <table>
+        <thead>
+          <tr><th style="width:28%;">Quadrante</th><th style="width:24%;">Partes envolvidas</th><th>Conduta no projeto</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Gerenciar de perto (Alto Poder, Alto Interesse)</td><td>Equipe de desenvolvimento</td><td>Acompanhar o caminho crítico (integração Pluggy e persistência) e checar os critérios de aceite a cada entrega.</td></tr>
+          <tr><td>Manter satisfeito (Alto Poder, Médio Interesse)</td><td>Instituições financeiras</td><td>Seguir o fluxo de consentimento do Open Finance sem pedir nem guardar credenciais bancárias no aplicativo.</td></tr>
+          <tr><td>Manter informado (Baixo Poder, Alto Interesse)</td><td>Usuário final (Carlos)</td><td>Manter extrato, compromissos futuros e resumo mensal simples de ler e sem mistura entre saldo atual e contas a vencer.</td></tr>
+          <tr><td>Acompanhar (Médio/Baixo Poder, Médio Interesse)</td><td>Pluggy e suporte</td><td>Seguir o contrato do sandbox, sinalizar respostas simuladas e exibir mensagens de erro úteis para reconexão.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGINA 3: 3. DESEJOS E MOSCOW -->
+    <section class="section page-break" id="sec-3">
+      <h2>3. Desejos das partes interessadas e MoSCoW</h2>
+      <p>Os desejos levantados a partir das necessidades das partes interessadas foram priorizados com o método MoSCoW para delimitar o que entra na versão demonstrável.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:6%;">ID</th>
+            <th style="width:18%;">Parte interessada</th>
+            <th style="width:39%;">Desejo</th>
+            <th class="center" style="width:10%;">Prioridade</th>
+            <th style="width:27%;">Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>D01</td><td>Usuário final (Carlos)</td><td>Conectar mais de um banco pelo Open Finance para importar contas, cartões, faturas, boletos e investimentos.</td><td class="center prio-must">Must</td><td>Objetivo central do aplicativo; sem isso o usuário volta a alternar entre vários apps.</td></tr>
+          <tr><td>D02</td><td>Usuário final (Carlos)</td><td>Consultar um resumo mensal persistente com entradas, saídas, saldo e compromissos futuros em bloco separado.</td><td class="center prio-must">Must</td><td>Responde quanto o usuário tem, gastou e deve sem somar conta futura no saldo realizado.</td></tr>
+          <tr><td>D03</td><td>Usuário final (Carlos)</td><td>Lançar entradas e saídas manualmente (como pagamentos em dinheiro) junto ao extrato consolidado.</td><td class="center prio-must">Must</td><td>Sem o lançamento manual, movimentações fora dos bancos ficam faltando no balanço.</td></tr>
+          <tr><td>D04</td><td>Instituições financeiras</td><td>Exigir consentimento explícito pelo Open Finance, sem o aplicativo pedir nem guardar senha do banco.</td><td class="center prio-must">Must</td><td>Exigência regulatória e de segurança básica para dados bancários.</td></tr>
+          <tr><td>D05</td><td>Desenvolvedor (Grupo K)</td><td>Sincronizar repetidas vezes sem duplicar registros e sinalizar quando um dado vier de resposta simulada no sandbox.</td><td class="center prio-must">Must</td><td>Critério direto de aceitação técnica da versão demonstrável.</td></tr>
+          <tr><td>D06</td><td>Usuário final (Carlos)</td><td>Filtrar o extrato por mês, instituição e tipo (entrada ou saída) e consultar meses anteriores.</td><td class="center prio-should">Should</td><td>Facilita conferir gastos específicos e comparar períodos anteriores.</td></tr>
+          <tr><td>D07</td><td>Usuário final (Carlos)</td><td>Editar ou excluir lançamentos cadastrados manualmente.</td><td class="center prio-should">Should</td><td>Permite corrigir erros de digitação mantendo os totais corretos.</td></tr>
+          <tr><td>D08</td><td>Suporte ao usuário</td><td>Mostrar mensagens claras quando uma conexão falhar ou o consentimento vencer, com atalho para reconectar.</td><td class="center prio-should">Should</td><td>Ajuda o próprio usuário a resolver o problema antes de abrir chamado.</td></tr>
+          <tr><td>D09</td><td>Pluggy (API)</td><td>Usar o fluxo padrão de conexão e disparar sincronizações sob demanda, evitando consultas repetitivas sem necessidade.</td><td class="center prio-should">Should</td><td>Mantém a integração estável dentro das cotas do serviço.</td></tr>
+          <tr><td>D10</td><td>Usuário final (Carlos)</td><td>Destacar visualmente boletos e faturas com vencimento próximo.</td><td class="center prio-could">Could</td><td>Ajuda a evitar atrasos, mas não bloqueia o fechamento mensal.</td></tr>
+          <tr><td>D11</td><td>Usuário final (Carlos)</td><td>Exportar o balanço mensal em CSV ou PDF.</td><td class="center prio-could">Could</td><td>Complemento útil para arquivo pessoal após a entrega da base.</td></tr>
+          <tr><td>D12</td><td>Usuário final (Carlos)</td><td>Pagar boletos, fazer transferências Pix ou categorizar gastos automaticamente com IA.</td><td class="center prio-wont">Won't</td><td>Definido fora do escopo desta versão demonstrável.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGINA 4: 4. ANALISE DE VALOR (B2C E B2B) -->
+    <section class="section page-break" id="sec-4">
+      <h2>4. Análise de valor (Pirâmides B2C e B2B)</h2>
+      <p>A proposta de valor do aplicativo foi mapeada pelas pirâmides de Elementos de Valor da Bain &amp; Company: B2C para o usuário pessoa física (Carlos) e B2B para os parceiros de integração via Open Finance (Pluggy e bancos).</p>
+
+      <h3>Pirâmide B2C (Usuário final: Carlos)</h3>
+      <table>
+        <thead>
+          <tr><th style="width:16%;">Camada</th><th style="width:26%;">Elemento de valor</th><th>Justificativa no aplicativo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Funcional</td><td>Saves Time (Economiza tempo)</td><td>Substitui a rotina de abrir vários aplicativos bancários e copiar lançamentos para uma planilha no fim do mês.</td></tr>
+          <tr><td>Funcional</td><td>Simplifies (Simplifica)</td><td>Coloca conta corrente, cartão de crédito, boleto, investimento e gasto em dinheiro na mesma interface.</td></tr>
+          <tr><td>Funcional</td><td>Organizes (Organiza)</td><td>Separa o que já foi pago ou recebido dos compromissos futuros e agrupa o histórico mês a mês.</td></tr>
+          <tr><td>Funcional</td><td>Integrates (Integra)</td><td>Reúne instituições financeiras diferentes pelo Open Finance sem obrigar o usuário a concentrar tudo em um único banco.</td></tr>
+          <tr><td>Funcional</td><td>Informs (Informa)</td><td>Mostra diretamente quanto o usuário tem, quanto gastou no período e quanto ainda vence em faturas e boletos.</td></tr>
+          <tr><td>Funcional</td><td>Reduces Effort (Reduz esforço)</td><td>A importação automática elimina a digitação manual da maior parte das transações.</td></tr>
+          <tr><td>Emocional</td><td>Reduces Anxiety (Reduz ansiedade)</td><td>Enxergar faturas abertas e boletos futuros antes do vencimento diminui a incerteza sobre quanto sobra no mês.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Pirâmide B2B (Pluggy e instituições financeiras)</h3>
+      <table>
+        <thead>
+          <tr><th style="width:20%;">Camada</th><th style="width:26%;">Elemento de valor</th><th>Justificativa no aplicativo</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Requisitos básicos</td><td>Regulatory Compliance</td><td>Opera somente sobre consentimento explícito no modelo Open Finance, sem pedir nem armazenar senhas bancárias.</td></tr>
+          <tr><td>Requisitos básicos</td><td>Data Security</td><td>Solicita permissão restrita à leitura dos dados financeiros e permite revogação da conexão pelo titular.</td></tr>
+          <tr><td>Funcional</td><td>Scalability / Revenue</td><td>Para a Pluggy, novos aplicativos conectados ampliam a base de conexões ativas e o uso dos planos pagos da API em produção.</td></tr>
+          <tr><td>Facilidade de negócio</td><td>Integration / Standardization</td><td>Consome o contrato padronizado da API com sincronização sob demanda e controle de duplicidade, evitando chamadas redundantes.</td></tr>
+          <tr><td>Facilidade de negócio</td><td>Transparency</td><td>Na versão de teste, separa claramente o que veio da API daquilo que usa resposta simulada, facilitando validação e suporte.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGINA 5: 5. HISTORIAS DO USUARIO -->
+    <section class="section page-break" id="sec-5">
+      <h2>5. Histórias do usuário</h2>
+      <p>Backlog estruturado com Papel (WHO), Requisito (WHAT), Motivo (WHY) e prioridade MoSCoW.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:7%;">ID</th>
+            <th style="width:16%;">Papel (WHO)</th>
+            <th style="width:35%;">Requisito (WHAT)</th>
+            <th style="width:33%;">Motivo (WHY)</th>
+            <th class="center" style="width:9%;">MoSCoW</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>US-01</td><td>Usuário final (Carlos)</td><td>me cadastrar com e-mail e senha e fazer login</td><td>manter meu histórico salvo e recuperá-lo em novos acessos</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-02</td><td>Usuário final (Carlos)</td><td>conectar minhas contas bancárias com autorização via Open Finance (Pluggy)</td><td>importar minhas movimentações automaticamente sem digitar tudo</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-03</td><td>Usuário final (Carlos)</td><td>ver quais bancos estão conectados e revogar o acesso quando quiser</td><td>controlar quais instituições compartilham dados com o aplicativo</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-04</td><td>Usuário final (Carlos)</td><td>sincronizar contas, cartões, faturas, boletos abertos e títulos de investimento</td><td>acompanhar patrimônio e compromissos no mesmo lugar</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-05</td><td>Usuário final (Carlos)</td><td>que repetir a sincronização nunca duplique lançamentos já importados</td><td>evitar que saldo e gastos fiquem somados duas vezes</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-06</td><td>Usuário final (Carlos)</td><td>cadastrar manualmente entradas e saídas (descrição, valor, data e status)</td><td>incluir gastos em dinheiro ou itens fora dos bancos conectados</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-07</td><td>Usuário final (Carlos)</td><td>editar ou excluir lançamentos feitos manualmente</td><td>corrigir erros de digitação sem alterar o histórico bancário</td><td class="center prio-should">Should</td></tr>
+          <tr><td>US-08</td><td>Usuário final (Carlos)</td><td>consultar o extrato consolidado filtrando por mês, banco e tipo</td><td>conferir receitas e despesas sem abrir vários aplicativos</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-09</td><td>Usuário final (Carlos)</td><td>ver faturas abertas, boletos e lançamentos futuros separados dos efetivados</td><td>saber quanto ainda vou pagar sem misturar com o saldo atual</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-10</td><td>Usuário final (Carlos)</td><td>ver um resumo mensal com entradas, saídas, saldo, compromissos futuros e investimentos</td><td>montar o balanço financeiro do mês sem planilha externa</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-11</td><td>Usuário final (Carlos)</td><td>trocar o mês exibido no resumo mensal</td><td>comparar meses anteriores</td><td class="center prio-should">Should</td></tr>
+          <tr><td>US-12</td><td>Desenvolvedor (Grupo K)</td><td>usar resposta simulada identificada quando um dado não existir no sandbox</td><td>demonstrar todos os tipos de conta previstos no escopo</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-13</td><td>Instituição financeira</td><td>que o acesso ocorra apenas por consentimento Open Finance sem guardar senha</td><td>cumprir a regulação e proteger os dados do cliente</td><td class="center prio-must">Must</td></tr>
+          <tr><td>US-14</td><td>Suporte ao usuário</td><td>que falhas de conexão ou consentimentos vencidos exibam aviso legível</td><td>facilitar a reconexão pelo usuário e reduzir chamados repetidos</td><td class="center prio-should">Should</td></tr>
+          <tr><td>US-15</td><td>Usuário final (Carlos)</td><td>ver destaque visual nos boletos e faturas próximos do vencimento</td><td>evitar atrasos e juros nos pagamentos</td><td class="center prio-could">Could</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGINA 6: 6. CASOS DE USO - DIAGRAMA E CATALOGO -->
+    <section class="section page-break" id="sec-6">
+      <h2>6. Casos de uso</h2>
+      <div class="diagram-wrap">
+        <img src="assets/diagrama-casos-de-uso.svg" alt="Diagrama de Casos de Uso do Aplicativo de Controle Financeiro Pessoal" style="max-height: 410px;">
+      </div>
+
+      <h3>Catálogo de casos de uso</h3>
+      <table>
+        <thead>
+          <tr><th style="width:7%;">ID</th><th style="width:27%;">Caso de uso</th><th style="width:22%;">Atores</th><th>Resumo</th><th style="width:14%;">Narrativa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>UC01</td><td>Cadastrar e Autenticar Usuário</td><td>Usuário Final</td><td>Cadastro por e-mail e senha, login e encerramento de sessão mantendo o histórico salvo.</td><td>Breve</td></tr>
+          <tr><td>UC02</td><td>Conectar Conta Bancária (Pluggy)</td><td>Usuário Final, Pluggy, Bancos</td><td>Fluxo de consentimento Open Finance para vincular bancos ao perfil.</td><td>Completa (Nicolas)</td></tr>
+          <tr><td>UC03</td><td>Sincronizar e Persistir Dados Bancários</td><td>Usuário Final, Pluggy, Bancos</td><td>Importação sem duplicatas de contas, cartões, faturas, boletos, futuros e investimentos.</td><td>Completa (Samuel)</td></tr>
+          <tr><td>UC04</td><td>Registrar Lançamento Manual</td><td>Usuário Final</td><td>Inclusão, edição e exclusão de entradas e saídas lançadas pelo próprio usuário.</td><td>Completa (Daniel)</td></tr>
+          <tr><td>UC05</td><td>Consultar Extrato Consolidado</td><td>Usuário Final</td><td>Lista cronológica de movimentações bancárias e manuais com filtros.</td><td>Breve</td></tr>
+          <tr><td>UC06</td><td>Acompanhar Faturas, Boletos e Futuros</td><td>Usuário Final</td><td>Exibição separada dos compromissos futuros ainda não efetivados.</td><td>Breve</td></tr>
+          <tr><td>UC07</td><td>Gerar Resumo e Balanço Mensal</td><td>Usuário Final</td><td>Cálculo dos totais mensais persistentes por origem e posição de investimentos.</td><td>Completa (Matheus)</td></tr>
+          <tr><td>UC08</td><td>Gerenciar Consentimentos Bancários</td><td>Usuário Final, Pluggy</td><td>Consulta de status das conexões, renovação ou revogação do acesso.</td><td>Breve</td></tr>
+          <tr><td>UC09</td><td>Tratar Falha / Fallback Simulado</td><td>API Pluggy</td><td>Estende UC03 quando o sandbox não retorna algum recurso, aplicando dado simulado identificado.</td><td>Breve</td></tr>
+          <tr><td>UC10</td><td>Prestar Suporte a Conexões e Uso</td><td>Suporte ao Usuário</td><td>Atendimento a dúvidas e erros de sincronização com base nos avisos do aplicativo.</td><td>Breve</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- PAGINA 7: 6.1 NARRATIVAS COMPLETAS - UC02 E UC03 -->
+    <section class="section page-break" id="sec-6-1">
+      <h2>6.1 Narrativas completas (parte 1)</h2>
+
+      <div class="uc-spec">
+        <h3>UC02 - Conectar Conta Bancária via Open Finance (Pluggy)</h3>
+        <table class="uc-meta-table">
+          <tbody>
+            <tr><td class="k">Responsável</td><td>Nicolas Juliano Tavares Campos</td><td class="k">Gatilho</td><td>Clique em "Conectar banco" na tela de conexões.</td></tr>
+            <tr><td class="k">Atores</td><td>Usuário Final (primário), API Pluggy, Bancos</td><td class="k">Interessados</td><td>Usuário final, bancos, Pluggy e equipe do Grupo K.</td></tr>
+            <tr><td class="k">Pré-condições</td><td>Usuário autenticado (UC01) e ambiente sandbox da Pluggy configurado.</td><td class="k">Pós-condições</td><td>Conexão ativa salva com <code>itemId</code> (sem senha bancária) e chamada a UC03.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxo principal</strong></p>
+        <ol class="uc-flow">
+          <li>O Usuário acessa "Conexões Bancárias" e seleciona "Conectar banco".</li>
+          <li>O Sistema solicita à API Pluggy um token temporário de conexão (Connect Token).</li>
+          <li>A API Pluggy devolve o token e a lista de instituições financeiras disponíveis.</li>
+          <li>O Sistema exibe a lista de bancos ao Usuário.</li>
+          <li>O Usuário seleciona a instituição desejada.</li>
+          <li>O Sistema informa quais dados serão lidos (contas, cartões, faturas, boletos e investimentos, somente leitura) e direciona o Usuário para a tela de autorização do Banco via Pluggy.</li>
+          <li>O Usuário confirma o consentimento no ambiente do Banco.</li>
+          <li>O Banco valida a autorização e notifica a API Pluggy.</li>
+          <li>A API Pluggy retorna o identificador da conexão (<code>itemId</code>) ao Sistema.</li>
+          <li>O Sistema grava a conexão vinculada ao perfil, exibe confirmação e inicia UC03 (Sincronizar e Persistir Dados Bancários).</li>
+        </ol>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxos alternativos</strong></p>
+        <ul class="uc-alt">
+          <li><strong>2a. API Pluggy indisponível ou timeout:</strong> o Sistema registra o erro, avisa que o serviço não respondeu e oferece tentar de novo ou usar o modo simulado. Se o Usuário cancelar, encerra sem criar vínculo.</li>
+          <li><strong>5a. Instituição já conectada:</strong> o Sistema detecta a conexão ativa e pergunta se o Usuário prefere apenas sincronizar os dados (redirecionando para UC03).</li>
+          <li><strong>7a. Consentimento recusado no banco:</strong> o Banco cancela a autorização, a Pluggy informa o cancelamento e o Sistema volta à tela de conexões sem salvar nada.</li>
+        </ul>
+        <p class="uc-foot"><strong>Requisitos especiais:</strong> nunca coletar nem salvar senha bancária; comunicação em HTTPS. <strong>Frequência:</strong> baixa (configuração inicial e renovação).</p>
+      </div>
+
+      <div class="uc-spec">
+        <h3>UC03 - Sincronizar e Persistir Dados Bancários</h3>
+        <table class="uc-meta-table">
+          <tbody>
+            <tr><td class="k">Responsável</td><td>Samuel Vitor Pedro e Araujo</td><td class="k">Gatilho</td><td>Conclusão de UC02 ou clique em "Sincronizar bancos".</td></tr>
+            <tr><td class="k">Atores</td><td>Usuário Final (primário), API Pluggy, Bancos</td><td class="k">Interessados</td><td>Usuário final, equipe de desenvolvimento e suporte.</td></tr>
+            <tr><td class="k">Pré-condições</td><td>Usuário autenticado e ao menos uma conexão bancária ativa (UC02).</td><td class="k">Pós-condições</td><td>Registros importados e salvos sem duplicidade, com data/hora atualizada.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxo principal</strong></p>
+        <ol class="uc-flow">
+          <li>O Usuário aciona "Sincronizar bancos" (ou o Sistema dispara ao finalizar UC02).</li>
+          <li>O Sistema carrega as conexões bancárias ativas do Usuário.</li>
+          <li>Para cada conexão, o Sistema solicita à API Pluggy contas, movimentações, cartões, faturas, boletos, lançamentos futuros e investimentos.</li>
+          <li>A API Pluggy consulta o Banco e devolve os itens com identificador externo único (<code>externalId</code>).</li>
+          <li>O Sistema separa movimentações efetivadas, compromissos futuros e posições de investimento.</li>
+          <li>O Sistema confere cada <code>externalId</code> na base local: insere somente registros novos e atualiza registros modificados, impedindo duplicatas.</li>
+          <li>O Sistema registra data e hora da sincronização concluída para cada banco.</li>
+          <li>O Sistema recalcula os totais mensais e mostra quantos registros novos entraram.</li>
+        </ol>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxos alternativos</strong></p>
+        <ul class="uc-alt">
+          <li><strong>4a. Recurso indisponível no sandbox (estende via UC09):</strong> quando algum item (como boletos abertos) não existe na API de teste, o Sistema carrega a resposta simulada marcada explicitamente como <em>Simulado (teste)</em> e retorna ao passo 5.</li>
+          <li><strong>4b. Consentimento expirado ou revogado:</strong> o Sistema marca a conexão como pendente de reconexão, mantém o histórico já salvo, exibe atalho para UC08 e continua sincronizando os outros bancos.</li>
+          <li><strong>6a. Sincronização repetida sem novidades:</strong> todos os <code>externalId</code> já constam na base; nenhum registro é duplicado e o Sistema informa 0 novos lançamentos.</li>
+        </ul>
+        <p class="uc-foot"><strong>Requisitos especiais:</strong> operação idempotente (repetir não altera somas); falha em uma instituição não interrompe as demais. <strong>Frequência:</strong> alta.</p>
+      </div>
+    </section>
+
+    <!-- PAGINA 8: 6.2 NARRATIVAS COMPLETAS - UC04 E UC07 -->
+    <section class="section page-break" id="sec-6-2">
+      <h2>6.2 Narrativas completas (parte 2)</h2>
+
+      <div class="uc-spec">
+        <h3>UC04 - Registrar Lançamento Manual (Entrada ou Saída)</h3>
+        <table class="uc-meta-table">
+          <tbody>
+            <tr><td class="k">Responsável</td><td>Daniel Emílio Kubrusly Provenzano</td><td class="k">Gatilho</td><td>Acesso ao formulário de novo lançamento manual.</td></tr>
+            <tr><td class="k">Atores</td><td>Usuário Final - Carlos (primário)</td><td class="k">Interessados</td><td>Usuário final e equipe de desenvolvimento.</td></tr>
+            <tr><td class="k">Pré-condições</td><td>Usuário autenticado no aplicativo (UC01).</td><td class="k">Pós-condições</td><td>Lançamento persistido com origem manual, visível em UC05/UC06 e somado em UC07.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxo principal</strong></p>
+        <ol class="uc-flow">
+          <li>O Usuário abre a área de extrato e acessa o formulário de lançamento manual.</li>
+          <li>O Sistema apresenta os campos: tipo (Entrada ou Saída), status (Efetivado ou Compromisso futuro), descrição, valor em reais e data.</li>
+          <li>O Usuário preenche o formulário e clica em "Salvar".</li>
+          <li>O Sistema valida se a descrição não está vazia, se o valor é maior que zero e se a data é válida.</li>
+          <li>O Sistema grava o lançamento na base marcado com origem <em>Manual</em>.</li>
+          <li>O Sistema atualiza a listagem correspondente (extrato efetivado ou compromissos futuros) e recalcula os totais do mês.</li>
+          <li>O Sistema exibe mensagem de confirmação ao Usuário.</li>
+        </ol>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxos alternativos</strong></p>
+        <ul class="uc-alt">
+          <li><strong>4a. Campo obrigatório vazio ou valor inválido (&le; 0):</strong> o Sistema indica qual campo precisa de correção, preserva o que já foi digitado e retorna ao passo 3.</li>
+          <li><strong>3a. Edição ou exclusão de item manual:</strong> o Usuário seleciona editar ou excluir em um lançamento de origem <em>Manual</em>; o Sistema aplica a alteração na base, recalcula os totais e encerra.</li>
+          <li><strong>3b. Lançamento importado de banco:</strong> itens vindos da Pluggy aparecem como somente leitura para manter fidelidade ao extrato bancário.</li>
+        </ul>
+        <p class="uc-foot"><strong>Requisitos especiais:</strong> dados manuais devem permanecer salvos após logout e novo login. <strong>Frequência:</strong> média a alta (diária ou semanal).</p>
+      </div>
+
+      <div class="uc-spec">
+        <h3>UC07 - Gerar Resumo e Balanço Mensal</h3>
+        <table class="uc-meta-table">
+          <tbody>
+            <tr><td class="k">Responsável</td><td>Matheus da Silva Conceição</td><td class="k">Gatilho</td><td>Abertura da aba "Resumo Mensal" ou troca de mês.</td></tr>
+            <tr><td class="k">Atores</td><td>Usuário Final - Carlos (primário)</td><td class="k">Interessados</td><td>Usuário final e equipe de desenvolvimento.</td></tr>
+            <tr><td class="k">Pré-condições</td><td>Usuário autenticado no aplicativo (UC01).</td><td class="k">Pós-condições</td><td>Totais do mês calculados e exibidos, separando efetivados de compromissos futuros.</td></tr>
+          </tbody>
+        </table>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxo principal</strong></p>
+        <ol class="uc-flow">
+          <li>O Usuário acessa "Resumo Mensal" ou escolhe um período no seletor de mês.</li>
+          <li>O Sistema recupera na base as movimentações efetivadas (bancárias e manuais), os compromissos futuros e os títulos de investimento do mês.</li>
+          <li>O Sistema calcula o total de entradas efetivadas, o total de saídas efetivadas, o saldo do mês (entradas menos saídas), o total de compromissos futuros (em separado) e a posição de investimentos.</li>
+          <li>O Sistema agrupa entradas e saídas efetivadas por origem (cada banco conectado e lançamentos manuais).</li>
+          <li>O Sistema apresenta os indicadores do mês, o detalhamento por origem e a tabela de investimentos.</li>
+          <li>O Usuário confere o balanço e pode navegar ao extrato (UC05) ou aos compromissos futuros (UC06).</li>
+        </ol>
+        <p style="margin:4px 0 2px; font-size:0.83rem;"><strong>Fluxos alternativos</strong></p>
+        <ul class="uc-alt">
+          <li><strong>2a. Mês sem movimentações:</strong> o Sistema exibe todos os valores zerados (R$ 0,00) e informa que não há lançamentos registrados no período.</li>
+          <li><strong>2b. Presença de dados simulados:</strong> os valores entram no fechamento da demonstração com a marcação de origem simulada mantida na consulta detalhada.</li>
+        </ul>
+        <p class="uc-foot"><strong>Requisitos especiais:</strong> soma exata em centavos; compromissos futuros nunca alteram o saldo efetivado. <strong>Frequência:</strong> alta.</p>
+      </div>
+    </section>
+
+    <!-- PAGINA 9: 7. GESTAO DE PROJETO - ESCOPO, EAP E REDE CPM -->
+    <section class="section page-break" id="sec-7">
+      <h2>7. Gestão de projeto: escopo, EAP e diagrama de rede</h2>
+
+      <div class="two-col" style="margin-bottom: 14px;">
+        <div>
+          <h3 style="margin-top:4px;">Descrição do escopo</h3>
+          <p>Desenvolver uma versão demonstrável do aplicativo para que uma pessoa acompanhe, em um só lugar, entradas, saídas, saldo e compromissos financeiros de diferentes bancos.</p>
+          <p><strong>Entregas do produto:</strong> cadastro e autenticação, conexão bancária autorizada, importação e armazenamento do histórico, lançamento manual de entradas e saídas, extrato consolidado e resumo mensal. A demonstração inclui contas, cartões e faturas, boletos em aberto, lançamentos futuros e títulos de investimento.</p>
+          <p><strong>Limites e premissas:</strong> a integração tem a Pluggy como referência e usa ambiente de teste com dados fictícios. Se um tipo de dado não estiver disponível na API de teste, a demonstração usa uma resposta simulada identificada. Pagamentos, transferências, categorização e operação em produção ficam fora do escopo.</p>
+          <p><strong>Critérios de aceitação:</strong> demonstrar duas conexões bancárias de teste, repetir a sincronização sem duplicar lançamentos e recuperar o histórico após novo login. Registrar manualmente uma entrada e uma saída, conferir os totais mensais contra a base de teste e exibir compromissos futuros separadamente das movimentações efetivadas.</p>
+        </div>
+        <div>
+          <h3 style="margin-top:4px;">Estrutura Analítica do Projeto (EAP)</h3>
+          <div class="eap-root">1. Aplicativo de controle financeiro pessoal</div>
+          <div class="eap-items">
+            <div class="eap-item">
+              <div class="eap-item-head"><span>1.1 Direção do projeto</span><span class="eap-item-ids">A</span></div>
+              <div class="eap-item-desc">Escopo e critérios de aceite acordados para a demonstração.</div>
+            </div>
+            <div class="eap-item">
+              <div class="eap-item-head"><span>1.2 Projeto da solução</span><span class="eap-item-ids">B, C</span></div>
+              <div class="eap-item-desc">Fluxos, telas, modelo de dados e ambiente de teste preparados.</div>
+            </div>
+            <div class="eap-item">
+              <div class="eap-item-head"><span>1.3 Integração bancária</span><span class="eap-item-ids">D, F, G</span></div>
+              <div class="eap-item-desc">Contrato da API, fluxo de autorização, sincronização e dados persistidos.</div>
+            </div>
+            <div class="eap-item">
+              <div class="eap-item-head"><span>1.4 Aplicativo</span><span class="eap-item-ids">E, H, I</span></div>
+              <div class="eap-item-desc">Cadastro, autenticação, lançamento manual, extrato e resumo mensal.</div>
+            </div>
+            <div class="eap-item">
+              <div class="eap-item-head"><span>1.5 Validação e entrega</span><span class="eap-item-ids">J, K, L, M</span></div>
+              <div class="eap-item-desc">Versão integrada, evidências de teste, guia e demonstração homologada.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>Diagrama de rede (CPM)</h3>
+      <div class="diagram-wrap">
+        <img src="assets/diagrama-rede-cpm.svg" alt="Diagrama de rede CPM das atividades A até M">
+      </div>
+    </section>
+
+    <!-- PAGINA 10: 7.1 TABELA CPM E CRONOGRAMA BASELINE -->
+    <section class="section page-break" id="sec-7-1">
+      <h2>7.1 Tabela CPM e cronograma da linha de base</h2>
+      <p>Calendário de segunda a sexta, de 30/11/2026 a 28/12/2026 (20 dias úteis, excluindo 25/12). Vínculos término-início sem defasagem.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Atividade</th><th class="center">Dias</th><th>Pred.</th>
+            <th class="center">PDI</th><th class="center">PDT</th><th class="center">UDI</th><th class="center">UDT</th>
+            <th class="center">FT</th><th class="center">FL</th><th class="center">Crítica</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>Planejar escopo e aceite</td><td class="center">2</td><td>-</td><td class="center">1</td><td class="center">2</td><td class="center">1</td><td class="center">2</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>B</td><td>Desenhar fluxos e telas</td><td class="center">3</td><td>A</td><td class="center">3</td><td class="center">5</td><td class="center">4</td><td class="center">6</td><td class="center">1</td><td class="center">0</td><td class="center crit-no">-</td></tr>
+          <tr><td>C</td><td>Preparar modelo de dados e ambiente</td><td class="center">3</td><td>A</td><td class="center">3</td><td class="center">5</td><td class="center">3</td><td class="center">5</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>D</td><td>Verificar cobertura e contrato da API</td><td class="center">3</td><td>A</td><td class="center">3</td><td class="center">5</td><td class="center">3</td><td class="center">5</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>E</td><td>Implementar cadastro e autenticação</td><td class="center">3</td><td>B, C</td><td class="center">6</td><td class="center">8</td><td class="center">7</td><td class="center">9</td><td class="center">1</td><td class="center">0</td><td class="center crit-no">-</td></tr>
+          <tr><td>F</td><td>Implementar conexão e consentimento</td><td class="center">4</td><td>C, D</td><td class="center">6</td><td class="center">9</td><td class="center">6</td><td class="center">9</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>G</td><td>Sincronizar e persistir dados bancários</td><td class="center">4</td><td>F</td><td class="center">10</td><td class="center">13</td><td class="center">10</td><td class="center">13</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>H</td><td>Implementar registro manual</td><td class="center">3</td><td>E</td><td class="center">9</td><td class="center">11</td><td class="center">11</td><td class="center">13</td><td class="center">2</td><td class="center">2</td><td class="center crit-no">-</td></tr>
+          <tr><td>I</td><td>Construir extrato e resumo mensal</td><td class="center">4</td><td>E</td><td class="center">9</td><td class="center">12</td><td class="center">10</td><td class="center">13</td><td class="center">1</td><td class="center">1</td><td class="center crit-no">-</td></tr>
+          <tr><td>J</td><td>Integrar telas, fontes e totais</td><td class="center">2</td><td>G, H, I</td><td class="center">14</td><td class="center">15</td><td class="center">14</td><td class="center">15</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>K</td><td>Testar fluxos, falhas e privacidade</td><td class="center">3</td><td>J</td><td class="center">16</td><td class="center">18</td><td class="center">16</td><td class="center">18</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+          <tr><td>L</td><td>Preparar guia e roteiro de demonstração</td><td class="center">2</td><td>J</td><td class="center">16</td><td class="center">17</td><td class="center">17</td><td class="center">18</td><td class="center">1</td><td class="center">1</td><td class="center crit-no">-</td></tr>
+          <tr><td>M</td><td>Homologar e entregar a versão</td><td class="center">2</td><td>K, L</td><td class="center">19</td><td class="center">20</td><td class="center">19</td><td class="center">20</td><td class="center">0</td><td class="center">0</td><td class="center crit-yes">Sim</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Cronograma Gantt (Baseline v1 - dias úteis 1 a 20)</h3>
+      <table>
+        <thead>
+          <tr><th style="width:6%;">ID</th><th style="width:36%;">Atividade</th><th style="width:16%;">Período</th><th>Vermelho: crítica | Azul: com folga</th></tr>
+        </thead>
+        <tbody id="gantt-tbody"></tbody>
+      </table>
+      <p style="font-size:0.8rem; color:var(--muted);">Marcos: 01/12 (escopo fechado), 16/12 (dados bancários integrados), 28/12 (homologação final). Capacidade planejada de até 5 h por pessoa por dia útil.</p>
+    </section>
+
+    <!-- PAGINA 11: 7.2 RECURSOS E BAC + 8. PROTOTIPO -->
+    <section class="section page-break" id="sec-7-2">
+      <h2>7.2 Recursos por atividade, orçamento e BAC</h2>
+      <div class="metrics">
+        <div class="metric"><div class="m-lbl">Esforço total</div><div class="m-val">223 h</div></div>
+        <div class="metric"><div class="m-lbl">Mão de obra</div><div class="m-val">R$ 14.160,00</div></div>
+        <div class="metric"><div class="m-lbl">Serviços</div><div class="m-val">R$ 120,00</div></div>
+        <div class="metric dark"><div class="m-lbl">BAC planejado</div><div class="m-val">R$ 14.280,00</div></div>
+      </div>
+      <p style="font-size:0.82rem; color:var(--muted);">Tarifas por hora (premissas acadêmicas): Samuel R$ 55, Nicolas R$ 70, Daniel R$ 65, Matheus R$ 60.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Atividade</th><th class="num">Sam.</th><th class="num">Nic.</th><th class="num">Dan.</th><th class="num">Mat.</th>
+            <th>Ferramenta ou serviço</th><th class="num">Outros</th><th class="num">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>A</td><td>Planejar escopo e aceite</td><td class="num">8</td><td class="num">-</td><td class="num">4</td><td class="num">-</td><td>Quadro de tarefas</td><td class="num">-</td><td class="num">R$ 700,00</td></tr>
+          <tr><td>B</td><td>Desenhar fluxos e telas</td><td class="num">-</td><td class="num">-</td><td class="num">-</td><td class="num">12</td><td>Ferramenta de prototipação</td><td class="num">-</td><td class="num">R$ 720,00</td></tr>
+          <tr><td>C</td><td>Preparar modelo de dados e ambiente</td><td class="num">-</td><td class="num">-</td><td class="num">12</td><td class="num">-</td><td>Nuvem de teste (1 mês)</td><td class="num">R$ 120,00</td><td class="num">R$ 900,00</td></tr>
+          <tr><td>D</td><td>Verificar cobertura e contrato da API</td><td class="num">-</td><td class="num">15</td><td class="num">-</td><td class="num">-</td><td>Documentação e sandbox</td><td class="num">-</td><td class="num">R$ 1.050,00</td></tr>
+          <tr><td>E</td><td>Implementar cadastro e autenticação</td><td class="num">-</td><td class="num">-</td><td class="num">15</td><td class="num">3</td><td>Ambiente de teste compartilhado</td><td class="num">-</td><td class="num">R$ 1.155,00</td></tr>
+          <tr><td>F</td><td>Implementar conexão e consentimento</td><td class="num">-</td><td class="num">20</td><td class="num">-</td><td class="num">-</td><td>API de teste (acesso)</td><td class="num">-</td><td class="num">R$ 1.400,00</td></tr>
+          <tr><td>G</td><td>Sincronizar e persistir dados bancários</td><td class="num">-</td><td class="num">20</td><td class="num">8</td><td class="num">-</td><td>Banco de dados no ambiente de teste</td><td class="num">-</td><td class="num">R$ 1.920,00</td></tr>
+          <tr><td>H</td><td>Implementar registro manual</td><td class="num">-</td><td class="num">-</td><td class="num">9</td><td class="num">3</td><td>Ambiente de teste compartilhado</td><td class="num">-</td><td class="num">R$ 765,00</td></tr>
+          <tr><td>I</td><td>Construir extrato e resumo mensal</td><td class="num">4</td><td class="num">-</td><td class="num">-</td><td class="num">16</td><td>Base fictícia de validação</td><td class="num">-</td><td class="num">R$ 1.180,00</td></tr>
+          <tr><td>J</td><td>Integrar telas, fontes e totais</td><td class="num">4</td><td class="num">4</td><td class="num">6</td><td class="num">8</td><td>Ambiente de teste compartilhado</td><td class="num">-</td><td class="num">R$ 1.370,00</td></tr>
+          <tr><td>K</td><td>Testar fluxos, falhas e privacidade</td><td class="num">12</td><td class="num">6</td><td class="num">6</td><td class="num">6</td><td>Cenários de teste e dados fictícios</td><td class="num">-</td><td class="num">R$ 1.830,00</td></tr>
+          <tr><td>L</td><td>Preparar guia e roteiro de demonstração</td><td class="num">2</td><td class="num">-</td><td class="num">-</td><td class="num">6</td><td>Editor e repositório</td><td class="num">-</td><td class="num">R$ 470,00</td></tr>
+          <tr><td>M</td><td>Homologar e entregar a versão</td><td class="num">8</td><td class="num">2</td><td class="num">-</td><td class="num">4</td><td>Roteiro e ambiente de demonstração</td><td class="num">-</td><td class="num">R$ 820,00</td></tr>
+          <tr class="total-row">
+            <td colspan="2">Total do projeto (BAC)</td>
+            <td class="num">38 h</td><td class="num">67 h</td><td class="num">60 h</td><td class="num">58 h</td>
+            <td>Mão de obra: R$ 14.160,00</td><td class="num">R$ 120,00</td><td class="num">R$ 14.280,00</td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.79rem; color:var(--muted);">Memória de cálculo: custo por atividade = soma de horas x tarifa por pessoa + serviço pago. A hospedagem em nuvem entra uma vez na atividade C (R$ 120,00); o acesso à API de teste e ferramentas compartilhadas entram com custo adicional estimado em R$ 0 nesta linha de base.</p>
+
+      <h2 id="sec-8" style="margin-top:18px;">8. Protótipo navegável</h2>
+      <p>
+        O protótipo está publicado em <a href="prototipo/index.html">https://samzax.github.io/EEL873-Engenharia-de-Software/prototipo/</a> e roda direto no navegador com persistência local (<code>localStorage</code>). Ele permite testar o login com recuperação do histórico, a conexão e desconexão de dois bancos de teste (Banco Horizonte e Banco Atlântico), a sincronização repetida sem duplicar lançamentos, a indicação de boletos simulados, o cadastro manual de entradas e saídas e o resumo mensal com compromissos futuros separados das movimentações efetivadas.
+      </p>
+    </section>
+  </main>
+
+  <footer class="web-footer">
+    EEL873 - Engenharia de Software (UFRJ, 2026/2) - Grupo K
+  </footer>
+
+  <script>
+    const ganttTasks = [
+      ["A","Planejar escopo e aceite","30/11 a 01/12",1,2,true],
+      ["B","Desenhar fluxos e telas","02/12 a 04/12",3,5,false],
+      ["C","Preparar modelo de dados e ambiente","02/12 a 04/12",3,5,true],
+      ["D","Verificar cobertura e contrato da API","02/12 a 04/12",3,5,true],
+      ["E","Implementar cadastro e autenticação","07/12 a 09/12",6,8,false],
+      ["F","Implementar conexão e consentimento","07/12 a 10/12",6,9,true],
+      ["G","Sincronizar e persistir dados bancários","11/12 a 16/12",10,13,true],
+      ["H","Implementar registro manual","10/12 a 14/12",9,11,false],
+      ["I","Construir extrato e resumo mensal","10/12 a 15/12",9,12,false],
+      ["J","Integrar telas, fontes e totais","17/12 a 18/12",14,15,true],
+      ["K","Testar fluxos, falhas e privacidade","21/12 a 23/12",16,18,true],
+      ["L","Preparar guia e roteiro de demonstração","21/12 a 22/12",16,17,false],
+      ["M","Homologar e entregar a versão","24/12 a 28/12",19,20,true]
+    ];
+    const gtb = document.getElementById("gantt-tbody");
+    ganttTasks.forEach(([id,name,per,s,e,crit]) => {
+      let cells = "";
+      for (let d = 1; d <= 20; d++) {
+        const cls = (d >= s && d <= e) ? (crit ? "g-c g-crit" : "g-c g-ok") : "g-c";
+        cells += `<div class="${cls}"></div>`;
+      }
+      gtb.innerHTML += `<tr><td>${id}</td><td>${name}</td><td style="white-space:nowrap;">${per}</td><td><div class="gantt-wrap">${cells}</div></td></tr>`;
+    });
+  </script>
+</body>
+</html>
